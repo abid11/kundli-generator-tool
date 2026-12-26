@@ -30,3 +30,4 @@ function notFound(){setMeta('Page not found — Kundli Generator Tool',location.
 function route(){const path=location.pathname.replace(/\/$/,'')||'/';if(path==='/')home();else if(path==='/blog')blog();else if(path.startsWith('/blog/'))article(path.slice(6));else if(['/about','/privacy','/contact'].includes(path))page(path.slice(1));else notFound();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(a&&!a.target){e.preventDefault();history.pushState({},'',a.getAttribute('href'));route()}});window.onpopstate=route;route();
 const cookie=$('#cookie');if(!localStorage.getItem('cookie-consent'))cookie.hidden=false;$('#cookie-yes').onclick=()=>{localStorage.setItem('cookie-consent','accepted');cookie.hidden=true};$('#cookie-no').onclick=()=>{localStorage.setItem('cookie-consent','declined');cookie.hidden=true};
+function pick(arr,seed){return arr[((seed%arr.length)+arr.length)%arr.length]}
